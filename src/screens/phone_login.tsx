@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   resetSuccessText: {
     fontFamily: fonts.body,
     fontSize: fontSize.sm,
-    color: colors.success || '#27ae60',
+    color: colors.green || '#27ae60',
     marginBottom: spacing.sm,
     textAlign: 'right',
   },

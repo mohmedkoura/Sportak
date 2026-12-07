@@ -5,6 +5,7 @@ export type AuthStackParamList = {
   Onboarding3: undefined;
   AccountType: undefined;
   PhoneLogin: { role?: 'trainee' | 'captain' } | undefined;
+  OtpCode: { phone?: string; role?: 'trainee' | 'captain' } | undefined;
   TraineeSignup: undefined;
   CaptainSignupBasic: undefined;
   CaptainSignupProfile: undefined;
