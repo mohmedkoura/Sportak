@@ -1,0 +1,73 @@
+# Sportak design pack
+
+- `screens/`: 62 numbered PNG screens (navy #07122B, orange #FF7300, Noto Kufi Arabic + Noto Sans Arabic)
+- `prompts/`: one short Copilot prompt per screen, same number and name
+- `src_theme/tokens.ts`: shared colors, fonts, spacing
+- `assets/logo.jpg`: app logo
+- `00_MASTER_PROMPT.md`: paste first
+
+Note: texts and prices are sample data. Screens 1-5, 13, 14, 17, 20, 25, 26, 31, 32, 37 are the most polished; the rest follow the same system.
+
+## Screen list
+- 01_splash: البداية (سبليش)
+- 02_onboarding_1: تعريف 1 من 3 — للمتدرب
+- 03_onboarding_2: تعريف 2 من 3 — للكابتن
+- 04_onboarding_3: تعريف 3 من 3 — للمتدرب
+- 05_account_type: اختيار نوع الحساب
+- 06_phone_login: تسجيل برقم الموبايل
+- 07_otp_code: كود التحقق
+- 08_trainee_signup: بيانات المتدرب
+- 09_captain_signup_basic: بيانات الكابتن — الأساسي
+- 10_captain_signup_profile: بيانات الكابتن — البروفايل
+- 11_captain_verification: توثيق الكابتن
+- 12_welcome: أهلاً بيك
+- 13_trainee_home: الرئيسية (متدرب)
+- 14_explore: الاستكشاف
+- 15_filters: الفلاتر
+- 16_no_results: مفيش نتايج
+- 17_captain_profile: بروفايل الكابتن (الـ CV)
+- 18_captain_profile_results_reviews: البروفايل: النتايج والتقييمات
+- 19_all_reviews: كل التقييمات
+- 20_captain_plans: باقات الكابتن
+- 21_subscription_review: تأكيد الاشتراك
+- 22_payment: الدفع
+- 23_payment_pending: في انتظار التأكيد
+- 24_subscription_done: تم الاشتراك
+- 25_my_program: برنامجي
+- 26_today_workout: تمرين النهاردة
+- 27_exercise_details: تفاصيل تمرين
+- 28_meal_plan: خطة الأكل
+- 29_my_progress: متابعتي
+- 30_log_measurement: تسجيل قياس
+- 31_chat_list: الشات: القايمة
+- 32_chat_thread: محادثة
+- 33_my_subscriptions: اشتراكاتي
+- 34_subscription_details: تفاصيل الاشتراك
+- 35_rate_captain: تقييم الكابتن
+- 36_favorites: المفضلة
+- 37_captain_dashboard: لوحة الكابتن
+- 38_captain_trainees: متدربيني
+- 39_trainee_profile: ملف المتدرب
+- 40_subscription_requests: طلبات الاشتراك
+- 41_build_program: عمل برنامج
+- 42_add_exercise: إضافة تمرين
+- 43_program_templates: قوالب البرامج
+- 44_captain_meal_plan: خطة الأكل (كابتن)
+- 45_trainee_progress: متابعة المتدرب
+- 46_captain_my_plans: باقاتي
+- 47_add_plan: إضافة باقة
+- 48_edit_profile: تعديل البروفايل
+- 49_certificates_results: الشهادات والنتايج
+- 50_earnings: أرباحي
+- 51_my_reviews: تقييماتي
+- 52_rate_trainee: تقييم المتدرب
+- 53_verification_pending: قيد المراجعة (التوثيق)
+- 54_account: حسابي
+- 55_edit_info: تعديل البيانات
+- 56_notifications: الإشعارات
+- 57_settings: الإعدادات
+- 58_help: المساعدة
+- 59_report_issue: بلاغ
+- 60_delete_account: حذف الحساب
+- 61_offline: مفيش نت
+- 62_error: حصل خطأ
