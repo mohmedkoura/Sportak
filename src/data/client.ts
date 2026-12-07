@@ -23,8 +23,8 @@ export const USE_MOCK = !API_BASE_URL;
 
 /** Single source of truth for manual transfer numbers (Vodafone Cash / InstaPay) */
 export const PAYMENT_CONFIG: PaymentConfig = {
-  vodafoneCashNumber: process.env.EXPO_PUBLIC_VODAFONE_CASH_NUMBER ?? '01099887766',
-  instapayAccount: process.env.EXPO_PUBLIC_INSTAPAY_ACCOUNT ?? 'sportak.captain@instapay',
+  vodafoneCashNumber: process.env.EXPO_PUBLIC_VODAFONE_CASH_NUMBER?.trim() ?? '',
+  instapayAccount: process.env.EXPO_PUBLIC_INSTAPAY_ACCOUNT?.trim() ?? '',
 };
 
 let storedAuthToken: string | null = null;

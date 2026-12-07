@@ -41,7 +41,7 @@ export type RootStackParamList = AuthStackParamList & {
   AllReviews: { captainId: string };
   CaptainPlans: { captainId: string };
   SubscriptionReview: { planId: string };
-  Payment: { planId: string };
+  Payment: { planId: string; captainId?: string; paymentMethod?: 'vodafone' | 'instapay' };
   PaymentPending: undefined;
   SubscriptionDone: undefined;
   TodayWorkout: undefined;

@@ -305,7 +305,7 @@ END $$;
 -- 5. INDEXES
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 CREATE INDEX IF NOT EXISTS idx_captains_category ON public.captains(category);
-CREATE INDEX IF NOT EXISTS idx_captains_verified ON public.captains(verified);
+CREATE INDEX IF NOT EXISTS idx_profiles_verified ON public.profiles(verified);
 CREATE INDEX IF NOT EXISTS idx_plans_captain_id ON public.plans(captain_id);
 CREATE INDEX IF NOT EXISTS idx_subscriptions_trainee_id ON public.subscriptions(trainee_id);
 CREATE INDEX IF NOT EXISTS idx_subscriptions_captain_id ON public.subscriptions(captain_id);
@@ -316,3 +316,6 @@ CREATE INDEX IF NOT EXISTS idx_reviews_captain_id ON public.reviews(captain_id);
 CREATE INDEX IF NOT EXISTS idx_messages_conversation_id ON public.messages(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user_id ON public.notifications(user_id);
 CREATE INDEX IF NOT EXISTS idx_measurements_trainee_id ON public.measurements(trainee_id);
+
+-- Note: idx_captains_verified on captains(verified) was removed - captains table has no 'verified' column.
+-- Use idx_profiles_verified on profiles(verified) instead.

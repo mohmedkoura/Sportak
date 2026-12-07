@@ -28,10 +28,13 @@ ALTER TABLE public.issue_reports ENABLE ROW LEVEL SECURITY;
 -- --------------------------------------------------------
 -- 1. PROFILES POLICIES
 -- --------------------------------------------------------
-CREATE POLICY "Profiles are viewable by authenticated users"
+-- Table access: only owner can SELECT their own row from profiles table directly.
+-- For all other access (including anon), use public.profiles_view which masks sensitive fields (phone, email).
+-- Sensitive fields visible to: owner, service_role, or captain/trainee with active subscription.
+CREATE POLICY "Profiles select own row only"
 ON public.profiles FOR SELECT
 TO authenticated
-USING (true);
+USING (auth.uid() = id);
 
 CREATE POLICY "Users can insert their own profile"
 ON public.profiles FOR INSERT
@@ -57,6 +60,8 @@ ON public.captains FOR INSERT
 TO authenticated
 WITH CHECK (auth.uid() = id);
 
+-- Captains can update their bio, title, category, etc.
+-- Modifying rating, reviews_count, trainees_count directly is prohibited by trigger check_captain_counter_tampering.
 CREATE POLICY "Captains can update their own profile"
 ON public.captains FOR UPDATE
 TO authenticated
@@ -110,11 +115,14 @@ ON public.subscriptions FOR SELECT
 TO authenticated
 USING (auth.uid() = trainee_id OR auth.uid() = captain_id);
 
+-- Trainee inserts subscription with mandatory status = 'pending'
 CREATE POLICY "Trainee create subscription"
 ON public.subscriptions FOR INSERT
 TO authenticated
-WITH CHECK (auth.uid() = trainee_id);
+WITH CHECK (auth.uid() = trainee_id AND status = 'pending');
 
+-- Trainee or Captain update subscription details.
+-- Status changes are strictly checked by check_subscription_status_tampering trigger.
 CREATE POLICY "Trainee or Captain update subscription"
 ON public.subscriptions FOR UPDATE
 TO authenticated
@@ -128,10 +136,20 @@ ON public.payments FOR SELECT
 TO authenticated
 USING (auth.uid() = trainee_id OR auth.uid() = captain_id);
 
+-- Trainee inserts payment verifying subscription belongs to same trainee_id and captain_id
 CREATE POLICY "Trainee insert payment"
 ON public.payments FOR INSERT
 TO authenticated
-WITH CHECK (auth.uid() = trainee_id AND status = 'pending');
+WITH CHECK (
+    auth.uid() = trainee_id
+    AND status = 'pending'
+    AND EXISTS (
+        SELECT 1 FROM public.subscriptions s
+        WHERE s.id = subscription_id
+          AND s.trainee_id = payments.trainee_id
+          AND s.captain_id = payments.captain_id
+    )
+);
 
 CREATE POLICY "Captain update payment status"
 ON public.payments FOR UPDATE
@@ -187,13 +205,19 @@ USING (EXISTS (
     WHERE wd.id = workout_day_id AND (p.trainee_id = auth.uid() OR p.captain_id = auth.uid())
 ));
 
-CREATE POLICY "Manage program exercises"
+-- ONLY Captain who owns the program can modify (INSERT, UPDATE, DELETE) program exercises
+CREATE POLICY "Captain manage program exercises"
 ON public.program_exercises FOR ALL
 TO authenticated
 USING (EXISTS (
     SELECT 1 FROM public.workout_days wd
     JOIN public.programs p ON p.id = wd.program_id
-    WHERE wd.id = workout_day_id AND (p.trainee_id = auth.uid() OR p.captain_id = auth.uid())
+    WHERE wd.id = workout_day_id AND p.captain_id = auth.uid()
+))
+WITH CHECK (EXISTS (
+    SELECT 1 FROM public.workout_days wd
+    JOIN public.programs p ON p.id = wd.program_id
+    WHERE wd.id = workout_day_id AND p.captain_id = auth.uid()
 ));
 
 -- --------------------------------------------------------
@@ -228,13 +252,17 @@ USING (EXISTS (
 -- --------------------------------------------------------
 -- 9. MEASUREMENTS POLICIES
 -- --------------------------------------------------------
+-- Trainee can read their own measurements, or captain with an ACTIVE subscription for that trainee.
+-- Explicitly reference measurements.trainee_id in subquery to avoid ambiguity (s.trainee_id = trainee_id would always be true).
 CREATE POLICY "Measurements read for trainee or subscribed captain"
 ON public.measurements FOR SELECT
 TO authenticated
 USING (
     auth.uid() = trainee_id OR EXISTS (
         SELECT 1 FROM public.subscriptions s
-        WHERE s.trainee_id = trainee_id AND s.captain_id = auth.uid() AND s.status = 'active'
+        WHERE s.trainee_id = measurements.trainee_id
+          AND s.captain_id = auth.uid()
+          AND s.status = 'active'
     )
 );
 

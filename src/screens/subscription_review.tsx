@@ -9,7 +9,7 @@ import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { Avatar } from '../components/Avatar';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { captainsRepo, subscriptionsRepo } from '../data/repository';
+import { captainsRepo } from '../data/repository';
 import { Plan } from '../data/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SubscriptionReview'>;
@@ -32,12 +32,15 @@ export const SubscriptionReviewScreen: React.FC<Props> = ({ navigation, route })
     };
   }, [planId]);
 
-  const handleProceedToPayment = async () => {
+  const handleProceedToPayment = () => {
     if (submitting) return;
     setSubmitting(true);
     try {
-      await subscriptionsRepo.create({ planId, paymentMethod });
-      navigation.navigate('Payment', { planId });
+      navigation.navigate('Payment', {
+        planId,
+        captainId: planDetails?.captainId,
+        paymentMethod,
+      });
     } finally {
       setSubmitting(false);
     }
